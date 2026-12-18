@@ -27,7 +27,8 @@ body{padding:clamp(20px,5vw,60px) 16px 40px; text-align:center}
   <input class="codebox" id="code" inputmode="numeric" maxlength="5" placeholder="•••••">
   <button class="btn primary block" id="go" style="font-size:1.4rem">Join the game</button>
 </div>
-<div class="row" style="margin-top:34px"><a class="btn" href="host.html?y=hana" style="text-decoration:none">🖥️ Host a game (on the big screen)</a></div>
+<div class="row" style="margin-top:20px"><a class="btn" href="solo.html" style="text-decoration:none">🤖 Play on my own (race a bot)</a></div>
+<div class="row" style="margin-top:16px"><a class="btn" href="host.html?y=hana" style="text-decoration:none">🖥️ Host a game (on the big screen)</a></div>
 <div class="faces" id="faces"></div>
 <script>
 document.getElementById("faces").innerHTML = ["malik","yasmin","kenji","luna"].map(function(a){ return avHTML(a, 64); }).join("");
