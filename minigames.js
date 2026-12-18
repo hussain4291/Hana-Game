@@ -1,4 +1,4 @@
-/* Blue Psych mini games (Star Catcher and Feed Mr. Hussain), loaded only when a student picks one. */
+/* Blue Psych mini games (Star Catcher and Feed Baba), loaded only when a student picks one. */
 (function(){
 "use strict";
 const $ = s => document.querySelector(s);
@@ -112,8 +112,8 @@ function drawDaddy(ctx, x, y, s, T, mood, open){
   ctx.restore();
 }
 function openFeedHussain({team=null, practice=false, onDone}){
-  kidShell({icon:"🍛", title:"FEED MR. HUSSAIN", practice, team, onDone, levelKey:"hussain",
-    howto:L => `Mr. Hussain is hungry! Look at his thought cloud to see what he wants, then <b>flick that food up</b> into his mouth. It can bounce off the walls and ceiling too! Feed him <b>${[9,10,12][L-1]} foods in 20 seconds</b> to win! Every wrong food <b>loses 1</b>. If he dreams of ⭐ <b>lamb chops</b>, that's a BONUS: it counts as 2`,
+  kidShell({icon:"🍛", title:"FEED BABA", practice, team, onDone, levelKey:"hussain",
+    howto:L => `Baba is hungry! Look at his thought cloud to see what he wants, then <b>flick that food up</b> into his mouth. It can bounce off the walls and ceiling too! Feed him <b>${[9,10,12][L-1]} foods in 20 seconds</b> to win! Every wrong food <b>loses 1</b>. If he dreams of ⭐ <b>lamb chops</b>, that's a BONUS: it counts as 2`,
 
     run:({L, ctx, W, H, alive, hud, end, cv}) => {
       const GOAL = [9,10,12][L-1], LIMIT = 20, SW = [0.8,1.0,1.15][L-1], AMP = [0.16,0.18,0.2][L-1], AIM = [0.62,0.56,0.5][L-1], MOUTH = [58,55,52][L-1];
@@ -203,8 +203,8 @@ function openFeedHussain({team=null, practice=false, onDone}){
         landed.forEach(l => { ctx.globalAlpha = Math.min(1, l.t/0.4); ctx.font = "52px sans-serif"; ctx.fillText(l.f[0], l.x, l.y); ctx.globalAlpha = 1; });
         if(txt){ txt.t -= dt; ctx.globalAlpha = Math.max(0,Math.min(1,txt.t)); ctx.fillStyle="#FFF"; ctx.font=`bold ${Math.round(30*s)}px Nunito, sans-serif`; ctx.fillText(txt.s, dx, dy+170*s); ctx.globalAlpha=1; if(txt.t<=0) txt=null; }
         hud(`😋 ${Math.min(fed,GOAL)} / ${GOAL} &nbsp; ⏱️ ${Math.max(0,LIMIT-el).toFixed(0)}s`);
-        if(fed>=GOAL && !done){ done=true; return end(true, "Mr. Hussain is full and happy! 🍖"); }
-        if(el>=LIMIT && !done){ done=true; return end(false, `Mr. Hussain ate ${fed} of the right foods. He needed ${GOAL}!`); }
+        if(fed>=GOAL && !done){ done=true; return end(true, "Baba is full and happy! 🍖"); }
+        if(el>=LIMIT && !done){ done=true; return end(false, `Baba ate ${fed} of the right foods. He needed ${GOAL}!`); }
         requestAnimationFrame(f);
       })(t0);
       function floatTxt(s){ txt = {s, t:2}; }

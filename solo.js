@@ -132,7 +132,7 @@ function start(){
         if (seg.k === "game") {
           feed("Mini game time! 🎮");
           const el = document.createElement("div"); void el;
-          try { window.BPMG.open("stars", r => { S.me += (r === false || r === 0) ? 1 : 3; feed("Mini game bonus! 🌟"); check(); if (!S.over) later(question, 400); }); } catch (e) { S.me += 2; check(); later(question, 300); }
+          try { window.BPMG.open(Math.random() < .5 ? "stars" : "feed", r => { S.me += (r === false || r === 0) ? 1 : 3; feed("Mini game bonus! 🌟"); check(); if (!S.over) later(question, 400); }); } catch (e) { S.me += 2; check(); later(question, 300); }
           return;
         }
         feed(effect("me", seg)); check(); if (!S.over) later(question, 2000);
