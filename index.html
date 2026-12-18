@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hana's Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blue.css">
+<link rel="stylesheet" href="hana.css">
+<style>
+body{padding:clamp(20px,5vw,60px) 16px 40px; text-align:center}
+.logo{font-size:clamp(3rem,12vw,7rem)}
+.sub{color:var(--muted); margin:22px auto 30px; font-size:1.2rem; max-width:620px}
+.row{display:grid; gap:16px; max-width:520px; margin:0 auto}
+.row .btn{font-size:1.4rem; padding:20px}
+.join{margin:30px auto 0; max-width:520px}
+.codebox{font:inherit; font-size:2rem; text-align:center; letter-spacing:.3em; width:100%; padding:12px; border-radius:16px; border:3px solid var(--line); background:var(--panel); color:var(--ink)}
+.faces{display:flex; gap:10px; justify-content:center; margin-top:30px; flex-wrap:wrap}
+</style>
+<script src="av.js"></script>
+</head>
+<body>
+<h1 class="logo">HANA'S<br>GAME</h1>
+<p class="sub">☪️ A family quiz with coins, wheels, mini games and a giant doughnut 🍩</p>
+<div class="join">
+  <p class="sub" style="margin:0 0 10px">Playing? Type the code from the big screen</p>
+  <input class="codebox" id="code" inputmode="numeric" maxlength="5" placeholder="•••••">
+  <button class="btn primary block" id="go" style="font-size:1.4rem">Join the game</button>
+</div>
+<div class="row" style="margin-top:34px"><a class="btn" href="host.html?y=hana" style="text-decoration:none">🖥️ Host a game (on the big screen)</a></div>
+<div class="faces" id="faces"></div>
+<script>
+document.getElementById("faces").innerHTML = ["malik","yasmin","kenji","luna"].map(function(a){ return avHTML(a, 64); }).join("");
+document.getElementById("go").onclick = function(){ var c = document.getElementById("code").value.trim(); if (c) location.href = "blue-play.html?y=hana&c=" + encodeURIComponent(c); };
+</script>
+</body>
+</html>

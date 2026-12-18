@@ -1,0 +1,23 @@
+/* Hana's Game: pink Islamic theme layered over blue.css */
+:root{
+  --bg:#3A0F36; --bg2:#7A2467; --panel:#8C2A72; --panel2:#74205F; --line:#D45CB4;
+  --ink:#FFF6FC; --muted:#F6C6E8; --cyan:#FF8AD8; --gold:#FFD23F; --pink:#7BE0C3;
+  --good:#5BE8A8; --bad:#FF7A8A; --ice:#FFD6F3;
+}
+body{background:
+  radial-gradient(circle at 12% 8%, rgba(255,210,63,.18) 0 90px, transparent 91px),
+  radial-gradient(circle at 88% 92%, rgba(255,138,216,.16) 0 140px, transparent 141px),
+  radial-gradient(ellipse at 50% -20%, var(--bg2), var(--bg) 70%) fixed, var(--bg)}
+.logo{color:#FF8AD8; text-shadow:4px 4px 0 #4A1240, 8px 8px 0 #FFD23F}
+.btn.primary,.seg button[aria-pressed="true"]{color:#4A1240}
+.opt .l{background:#4A1240}
+.opt{min-height:64px; font-size:1.2rem; border-radius:22px}
+.qtext{font-size:1.45rem}
+.av{border-radius:50%; object-fit:cover; vertical-align:middle; background:#F9CFE8; display:inline-block; text-align:center}
+.av.em{background:#FFE6F6}
+.avpick{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:6px 0 14px}
+.avpick button{border:3px solid var(--line); background:var(--panel); border-radius:18px; padding:6px 8px; min-width:64px}
+.avpick button small{display:block; font-size:.75rem; color:var(--gold)}
+.avpick button[aria-pressed="true"]{border-color:var(--gold); background:#B03A92; transform:scale(1.06)}
+.speak{border:0; border-radius:99px; padding:8px 16px; font-weight:900; background:var(--gold); color:#4A1240; box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.pn .av{margin-bottom:4px}

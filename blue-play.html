@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hana's Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blue.css">
+<link rel="stylesheet" href="hana.css">
+</head>
+<body class="play">
+<div id="app"><h1 class="p">Loading…</h1></div>
+<div id="comp"></div><div id="ov"></div><div id="fx"></div><div id="prompt"></div><div id="toast"></div>
+<script>(function(){ var y = (new URLSearchParams(location.search).get("y") || "13").toLowerCase(); if (!/^(10|11|12|13|gk|hana)$/.test(y)) y = "13"; document.write('<script src="q' + y + '.js"><\/script>'); })();</script>
+<script src="classes.js"></script>
+<script src="av.js"></script>
+<script src="net.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
