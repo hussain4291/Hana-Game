@@ -29,3 +29,6 @@
 .feed{font-size:.95rem;color:var(--muted);text-align:center;min-height:22px;margin-top:6px}
 .end{text-align:center;padding:30px 10px}
 .end .big{font-size:5rem}
+.badges{min-height:1.3em;font-size:.95rem;margin-top:3px}
+.mutebtn{border:0;background:var(--panel);border-radius:99px;padding:4px 10px;font-size:1rem;color:var(--ink)}
+.wheel-box{position:relative;width:min(80vw,340px);aspect-ratio:1;margin:10px auto}

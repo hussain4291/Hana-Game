@@ -361,7 +361,7 @@ function cutscene({name, sound = true, getMessage, autoCloseMs = 0, button = "Ca
 
 
 /* =====================================================================
-   EXTINCTION EVENT (Mayan temple + asteroid) and ZEUS'S WRATH visuals
+   EXTINCTION EVENT (Mayan temple + asteroid) and ELECTRIC BOLT visuals
    ===================================================================== */
 const css2 = `
 #nk .tw{position:absolute; inset:0; overflow:hidden; background:#000}
@@ -781,23 +781,10 @@ function asteroid({name, names = [], sound = true, getMessage, autoCloseMs = 0, 
   });
 }
 
-/* ---------- ZEUS'S WRATH ---------- */
-const ZEUS = `<svg viewBox="0 0 160 200" aria-label="Zeus">
-  <path d="M10 190 Q20 160 50 168 Q60 145 90 158 Q115 140 135 165 Q160 160 155 190Z" fill="#F4F7FF"/>
-  <path d="M50 110 Q80 96 110 110 L118 172 L42 172Z" fill="#FFFFFF" stroke="#C9D6F2" stroke-width="2"/><path d="M50 110 L110 160" stroke="#E0B030" stroke-width="7"/>
-  <path d="M110 112 Q132 92 136 60" stroke="#E2A97E" stroke-width="13" stroke-linecap="round" fill="none"/>
-  <path d="M50 114 Q36 132 44 150" stroke="#E2A97E" stroke-width="12" stroke-linecap="round" fill="none"/>
-  <path d="M128 64 L150 20 L138 22 L148 -6 L120 34 L132 32 L116 66Z" fill="#FFD400" stroke="#B08600" stroke-width="2"/>
-  <ellipse cx="80" cy="66" rx="22" ry="25" fill="#E2A97E"/>
-  <path d="M56 60 Q54 34 80 32 Q106 34 104 60 Q100 44 80 42 Q60 44 56 60Z" fill="#F4F4F4"/>
-  <path d="M58 70 Q56 108 80 116 Q104 108 102 70 Q96 86 80 86 Q64 86 58 70Z" fill="#F4F4F4" stroke="#DADADA"/>
-  <path d="M68 60 l9 2 M92 60 l-9 2" stroke="#555" stroke-width="3.5" stroke-linecap="round"/><circle cx="72" cy="66" r="2.6" fill="#222"/><circle cx="88" cy="66" r="2.6" fill="#222"/>
-  ${[-50, -30, -10, 10, 30, 50].map(a => `<ellipse cx="${80 + Math.sin(a * Math.PI / 180) * 24}" cy="${40 - Math.cos(a * Math.PI / 180) * 6}" rx="6" ry="3" fill="#3A9A4A" transform="rotate(${a} ${80 + Math.sin(a * Math.PI / 180) * 24} ${40 - Math.cos(a * Math.PI / 180) * 6})"/>`).join("")}
-</svg>`;
-
-/* Zeus face: the picture flickers with lightning while the electric shock plays (about 2 seconds) */
+/* ---------- ELECTRIC BOLT ---------- */
+/* Electric Bolt picture: the picture flickers with lightning while the electric shock plays (about 2 seconds) */
 const ZCSS = `#zface{position:fixed; inset:0; z-index:2147483600; display:grid; place-items:center; background:radial-gradient(circle at 50% 45%, #10306A, #02060F 70%); overflow:hidden; animation:zfin .15s ease-out}
-#zface img{width:min(78vw,62vh); aspect-ratio:1; object-fit:cover; border-radius:24px; box-shadow:0 0 60px 18px #5FC8FF, 0 0 140px 40px rgba(80,180,255,.55); animation:zshake .09s linear infinite, zglow .22s steps(2) infinite}
+#zface img{height:min(74vh,128vw); aspect-ratio:335/597; object-fit:cover; border-radius:24px; box-shadow:0 0 60px 18px #5FC8FF, 0 0 140px 40px rgba(80,180,255,.55); animation:zshake .09s linear infinite, zglow .22s steps(2) infinite}
 #zface .zf-t{position:absolute; left:0; right:0; bottom:9vh; text-align:center; font-family:"Bungee","Arial Black",sans-serif; font-size:clamp(1.6rem,7vw,3.4rem); color:#FFE066; text-shadow:0 0 18px #5FC8FF, 3px 3px 0 #07102A}
 #zface .zf-s{position:absolute; left:0; right:0; top:7vh; text-align:center; font-weight:900; font-size:clamp(1.1rem,4.5vw,1.8rem); color:#E8F6FF; text-shadow:0 2px 0 #07102A}
 #zface .zf-flash{position:absolute; inset:0; background:#DFF3FF; mix-blend-mode:screen; animation:zflash .3s steps(1) infinite; pointer-events:none}
@@ -807,7 +794,7 @@ const ZCSS = `#zface{position:fixed; inset:0; z-index:2147483600; display:grid; 
 @keyframes zglow{50%{filter:brightness(1.7) saturate(1.4) contrast(1.2)}}
 @keyframes zflash{0%{opacity:.55} 20%{opacity:0} 55%{opacity:.25} 60%{opacity:0}}
 @keyframes zbolt{0%{opacity:1} 40%{opacity:0} 70%{opacity:.8}}`;
-const ZPATH = BASE + "zeus.png";
+const ZPATH = BASE + "bolt.jpg";
 try { new Image().src = ZPATH; const za = new Audio(BASE + "shock.mp3"); za.preload = "auto"; } catch (e) {}
 function zeusFace(top, bottom){
   return new Promise(resolve => {
@@ -815,21 +802,21 @@ function zeusFace(top, bottom){
     const old = document.getElementById("zface"); if (old) old.remove();
     const bolts = Array.from({length: 5}, () => { let x = Math.random() * 100, y = 0, d = `M${x} 0`; while (y < 100) { y += 8 + Math.random() * 12; x += (Math.random() - .5) * 18; d += ` L${x.toFixed(1)} ${Math.min(100, y).toFixed(1)}`; } return `<path d="${d}" stroke="#CFF1FF" stroke-width=".7" fill="none" style="filter:drop-shadow(0 0 2px #7FE0FF)"/>`; }).join("");
     const el = document.createElement("div"); el.id = "zface";
-    el.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${bolts}</svg><img src="${ZPATH}" alt="Zeus"><div class="zf-flash"></div><div class="zf-s">${top}</div><div class="zf-t">${bottom}</div>`;
+    el.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${bolts}</svg><img src="${ZPATH}" alt="Electric Bolt"><div class="zf-flash"></div><div class="zf-s">${top}</div><div class="zf-t">${bottom}</div>`;
     document.body.appendChild(el);
     let a = null; try { a = new Audio(BASE + "shock.mp3"); a.volume = 1; a.play().catch(() => {}); } catch (e) {}
     setTimeout(() => { el.style.transition = "opacity .25s"; el.style.opacity = "0"; setTimeout(() => { el.remove(); resolve(); }, 250); }, 1950);
   });
 }
 async function zeusThrow({victimName}){
-  await zeusFace("⚡ ZEUS'S WRATH ⚡", `${esc(victimName)} has been struck!`);
+  await zeusFace("⚡ ELECTRIC BOLT ⚡", `${esc(victimName)} has been struck!`);
 }
 function zapped({from, lost}){
-  return zeusFace(`${esc(from)} called down Zeus's wrath on you!`, "⚡ ZAPPED! ⚡").then(() => new Promise(resolve => {
+  return zeusFace(`${esc(from)} fired an Electric Bolt at you!`, "⚡ ZAPPED! ⚡").then(() => new Promise(resolve => {
     if (!document.getElementById("nk-css2")) { const s = document.createElement("style"); s.id = "nk-css2"; s.textContent = css + css2; document.head.appendChild(s); }
     const ov = document.createElement("div"); ov.id = "zapov"; ov.style.background = "rgba(8,16,48,.92)"; document.body.appendChild(ov);
     const card = document.createElement("div"); card.className = "card";
-    card.innerHTML = `<div style="font-size:4rem">⚡</div><h1>ZAPPED!</h1><p style="font-size:1.15rem"><b>${esc(from)}</b> called down <b>ZEUS'S WRATH</b> on you!</p><p style="font-size:1.4rem; color:#FFE066">${lost ? `You lost ${lost} coin${lost > 1 ? "s" : ""}` : "Luckily you had no coins to lose!"}</p><button class="btn primary" id="zok">OK</button>`;
+    card.innerHTML = `<div style="font-size:4rem">⚡</div><h1>ZAPPED!</h1><p style="font-size:1.15rem"><b>${esc(from)}</b> fired an <b>ELECTRIC BOLT</b> at you!</p><p style="font-size:1.4rem; color:#FFE066">${lost ? `You lost ${lost} coin${lost > 1 ? "s" : ""}` : "Luckily you had no coins to lose!"}</p><button class="btn primary" id="zok">OK</button>`;
     ov.appendChild(card);
     let closed = false; const close = () => { if (closed) return; closed = true; ov.remove(); resolve(); };
     card.querySelector("#zok").onclick = close; setTimeout(close, 5000);

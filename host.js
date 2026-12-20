@@ -26,7 +26,7 @@ const ranked = () => Object.keys(players).sort((a, b) => (players[b].score || 0)
 /* ---------- sound: music on the board only ---------- */
 let AC = null, musicOn = load("bp-music", "1") === "1", bgIdx = 0, bg = null;
 const TRACKS = ["music3.mp3"];   // one track, looped forever
-// sound clips: NANI! when someone is robbed, a paint splat when someone is slimed, an electric shock for Zeus
+// sound clips: NANI! when someone is robbed, a paint splat when someone is slimed, an electric shock for the Electric Bolt
 const CLIPS = {};
 function clip(name){ try { let a = CLIPS[name]; if (!a) { a = CLIPS[name] = new Audio(name + ".mp3"); a.preload = "auto"; } a.currentTime = 0; a.volume = 1; a.play().catch(() => {}); } catch (e) {} }
 const SITE = location.href.split(/[?#]/)[0].replace(/\/[^\/]*$/, ""), YTOK = (new URLSearchParams(location.search).get("y") || "13").toLowerCase();
@@ -89,8 +89,8 @@ function showSetup(){
       <li>Every right answer = <b>+1 ${COIN}</b> and a spin of your own wheel. Coins never go below 0.</li>
       <li>${COIN} +1/+2/+3 · ✖️ <b>Double</b> your next spin · 🎯 <b>50/50</b> on your next question · 🧰 <b>Treasure</b> chest · 🎮 <b>Mini game</b> (one go per game, win = +4)</li>
       <li>🏴‍☠️ <b>Steal</b>: pick a victim. They hide 💰 gold and a 💣 bomb in 3 chests. Gold = +3. Bomb = you lose 1 to them. · ❄️ <b>Freeze</b> someone for 15 seconds</li>
-      <li>😈 <b>Demon</b> sleeps on your screen and turns your next good spin into a <b>TRAP (−2)</b> · 😇 <b>Angel</b> blocks 2 steals, freezes or Zeus bolts (you choose) and chases demons away</li>
-      <li>⚡ <b>Zeus's Wrath</b>: pick someone and Zeus strikes them with lightning: −5 coins (an angel can block it)</li>
+      <li>😈 <b>Demon</b> sleeps on your screen and turns your next good spin into a <b>TRAP (−2)</b> · 😇 <b>Angel</b> blocks 2 steals, freezes or Electric Bolts (you choose) and chases demons away</li>
+      <li>⚡ <b>Electric Bolt</b>: pick someone and a giant neon lightning bolt strikes them: −5 coins (an angel can block it)</li>
       <li>🍩 <b>GIANT DOUGHNUT</b> (rare): 4 questions in 20 seconds, then ROLL! The doughnut squashes the building and everyone else loses <b>half</b> their coins.</li>
       <li>🧪 <b>Slime</b>: the witches cover someone's screen in green slime for 30 seconds · 🎁 <b>Mystery Box</b>: the bottom 3 might find a 🐢 <b>Blue Shell</b> and duel 1st place live (hit = take 5 coins)</li>
       <li>☄️ <b>EXTINCTION EVENT</b> (very rare, first 2 minutes only): survive the Mayan temple run (one chance) and an asteroid wipes out <b>ALL</b> everyone else's coins.</li>
@@ -272,9 +272,9 @@ function onEvent(e){
     case "shell": t = `🐢 ${a} fired a BLUE SHELL at 👑 ${b}!`; cls2 = "big"; snd = "alarm"; watchDuel(e); break;
     case "shellhit": t = `💥 ${a}'s blue shell HIT ${b}${e.n ? `: ${e.n} ${COIN} stolen` : ""}!`; cls2 = "big"; snd = "boom"; if (e.n) clip("nani"); break;
     case "shellmiss": t = `👑 ${b} dodged ${a}'s blue shell!`; cls2 = "good"; snd = "angel"; break;
-    case "zeus": t = `⚡ ${a} called down ZEUS'S WRATH on ${b}${e.n ? `: −${e.n} ${COIN}` : ""}!`; cls2 = "big"; snd = null; zeusFlash(); clip("shock"); break;
+    case "zeus": t = `⚡ ${a} fired an ELECTRIC BOLT at ${b}${e.n ? `: −${e.n} ${COIN}` : ""}!`; cls2 = "big"; snd = null; zeusFlash(); clip("shock"); break;
     case "freeze": t = `❄️ ${a} FROZE ${b}!`; cls2 = "ice"; snd = "freeze"; break;
-    case "blocked": t = `😇 ${b}'s angel blocked ${a}'s ${e.what === "steal" ? "steal" : e.what === "zeus" ? "lightning bolt" : e.what === "slime" ? "slime curse" : "freeze"}!`; cls2 = "good"; snd = "angel"; break;
+    case "blocked": t = `😇 ${b}'s angel blocked ${a}'s ${e.what === "steal" ? "steal" : e.what === "zeus" ? "electric bolt" : e.what === "slime" ? "slime curse" : "freeze"}!`; cls2 = "good"; snd = "angel"; break;
     case "duel": t = `🏴‍☠️ ${a} is robbing ${b}…`; cls2 = "big"; snd = "alarm"; break;
     case "stole": t = e.n ? `💰 ${a} STOLE ${e.n} ${COIN} from ${b}!` : `💰 ${a} found ${b}'s gold… but it was empty!`; cls2 = "big"; snd = e.n ? "" : "steal"; if (e.n) clip("nani"); break;
     case "bomb": t = `💣 BOOM! ${a} opened ${b}'s bomb${e.n ? ` and lost ${e.n} ${COIN}` : ""}!`; cls2 = "big"; snd = "boom"; break;

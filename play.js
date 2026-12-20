@@ -81,7 +81,7 @@ function tone(f, start, dur, type = "sine", vol = .15, f2){
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
 }
-// sound clips: NANI! when someone is robbed, a paint splat when someone is slimed, an electric shock for Zeus
+// sound clips: NANI! when someone is robbed, a paint splat when someone is slimed, an electric shock for the Electric Bolt
 const CLIPS = {};
 function clip(name){ try { let a = CLIPS[name]; if (!a) { a = CLIPS[name] = new Audio(name + ".mp3"); a.preload = "auto"; } a.currentTime = 0; a.volume = 1; a.play().catch(() => {}); } catch (e) {} }
 const SITE = location.href.split(/[?#]/)[0].replace(/\/[^\/]*$/, ""), YTOK = (new URLSearchParams(location.search).get("y") || "13").toLowerCase();
@@ -108,7 +108,7 @@ const BASE_SLICES = [
   {k: "p1", l: "+1", c: "#3D9BFF"}, {k: "steal", l: "Steal", i: "🏴‍☠️", c: "#E0A800"}, {k: "p2", l: "+2", c: "#2FB86A"}, {k: "demon", l: "Demon", i: "😈", c: "#A0002E"},
   {k: "chest", l: "Treasure", i: "🧰", c: "#C77700"}, {k: "angel", l: "Angel", i: "😇", c: "#E8EEFF", ink: "#0A1A3D"}, {k: "p1", l: "+1", c: "#3D9BFF"},
   {k: "freeze", l: "Freeze", i: "❄️", c: "#5FD3F0", ink: "#06304A"}, {k: "p3", l: "+3", c: "#9B5DE5"}, {k: "p2", l: "+2", c: "#2FB86A"},
-  {k: "nuke", l: "DOUGHNUT", i: "🍩", c: "#FFD400", ink: "#5A1A40"}, {k: "dbl", l: "Double", i: "✖️", c: "#FF7A2F"}, {k: "zeus", l: "Zeus", i: "⚡", c: "#2A3B8F"},
+  {k: "nuke", l: "DOUGHNUT", i: "🍩", c: "#FFD400", ink: "#5A1A40"}, {k: "dbl", l: "Double", i: "✖️", c: "#FF7A2F"}, {k: "zeus", l: "Bolt", i: "⚡", c: "#2A3B8F"},
   {k: "demon", l: "Demon", i: "😈", c: "#A0002E"}, {k: "fifty", l: "50/50", i: "🎯", c: "#FF4F8B"}, {k: "mystery", l: "Mystery", i: "🎁", c: "#7A2FD9"}, {k: "slime", l: "Slime", i: "🧪", c: "#1E9E3A"},
   {k: "p2", l: "+2", c: "#2FB86A"}, {k: "angel", l: "Angel", i: "😇", c: "#E8EEFF", ink: "#0A1A3D"}, {k: "ext", l: "EXTINCT", i: "☄️", c: "#1A0A00", ink: "#FF8A3A", w: .6},
   {k: "p1", l: "+1", c: "#3D9BFF"}, {k: "mg", l: "Mini game", i: "🎮", c: "#4B2FD9"}
@@ -505,7 +505,7 @@ async function landed(s, cv){
     ev({k: had ? "angelup" : "angel", a: name});
     if (p.demon) { await angelChase(); await setMine({demon: false, angel: ANGEL_MAX - 1}); compState = ""; renderComp(); ev({k: "chase", a: name});
       return resultScreen("😇", "Demon chased away!", `<p class="sub">Your angel hit the demon with 2 sandals and he ran off. She stays with <b>1 block</b> left.</p>`); }
-    return resultScreen("😇", had ? "Fully charged!" : "Guardian Angel!", `<p class="sub">She'll block the next <b>${ANGEL_MAX}</b> steals, freezes or Zeus bolts aimed at you. You choose when to use her. (She can't survive a nuke or an asteroid!)</p>`);
+    return resultScreen("😇", had ? "Fully charged!" : "Guardian Angel!", `<p class="sub">She'll block the next <b>${ANGEL_MAX}</b> steals, freezes or Electric Bolts aimed at you. You choose when to use her. (She can't survive a nuke or an asteroid!)</p>`);
   }
   if (s.k === "demon") {
     if (p.angel > 0) {
@@ -644,20 +644,20 @@ async function askAngel(v, kind){
   return dec || "block";
 }
 async function handleAtk(m){
-  const d = await angelChoice(`${esc(m.from)} is trying to ${m.kind === "steal" ? "STEAL from" : m.kind === "zeus" ? "call ZEUS'S WRATH on" : m.kind === "slime" ? "SLIME" : "FREEZE"} you!`);
+  const d = await angelChoice(`${esc(m.from)} is trying to ${m.kind === "steal" ? "STEAL from" : m.kind === "zeus" ? "fire an ELECTRIC BOLT at" : m.kind === "slime" ? "SLIME" : "FREEZE"} you!`);
   if (d === "block") { await useAngel(); ev({k: "blocked", a: m.from, b: P().name, what: m.kind}); toast(`😇 Your angel blocked ${esc(m.from)}!`, "good"); }
   await db.set(G("atk/" + m.id + "/dec"), d);
 }
 
 /* ---------- pick a victim (steal / freeze) ---------- */
 let pickKind = null;
-const KIND_ICON = {steal: "🏴‍☠️", freeze: "❄️", zeus: "⚡", slime: "🧪"}, KIND_WORD = {steal: "steal", freeze: "freeze", zeus: "lightning bolt", slime: "slime curse"};
+const KIND_ICON = {steal: "🏴‍☠️", freeze: "❄️", zeus: "⚡", slime: "🧪"}, KIND_WORD = {steal: "steal", freeze: "freeze", zeus: "electric bolt", slime: "slime curse"};
 function pickVictim(kind){
   view = "pick"; pickKind = kind;
   if (!others().length) return resultScreen(KIND_ICON[kind], "Nobody to pick!", `<p class="sub">You're the only player. Have a coin instead.</p>`, async () => { await addMine(1); nextQuestion(); });
   app.innerHTML = topHTML() + `<div class="big">${KIND_ICON[kind]}</div>
-    <h1 class="p">${kind === "steal" ? "STEAL!" : kind === "zeus" ? "ZEUS'S WRATH!" : kind === "slime" ? "SLIME CURSE!" : "FREEZE!"}</h1>
-    <p class="sub">${kind === "steal" ? `Pick who to rob. They hide 💰 gold and a 💣 bomb in 3 chests, then you pick one. Gold = <b>+${coins(STEAL)}</b>. Bomb = <b>you lose ${coins(BOMB)}</b> to them.` : kind === "zeus" ? `Zeus looks down from Mount Olympus… Pick who he strikes with lightning. They lose <b>${coins(ZEUS)}</b>.` : kind === "slime" ? `The witches are stirring their cauldron… Pick who gets green slime oozing over their screen for <b>${SLIME_S} seconds</b>.` : `Pick who to freeze. Their screen locks for <b>${FREEZE_S} seconds</b>.`}
+    <h1 class="p">${kind === "steal" ? "STEAL!" : kind === "zeus" ? "ELECTRIC BOLT!" : kind === "slime" ? "SLIME CURSE!" : "FREEZE!"}</h1>
+    <p class="sub">${kind === "steal" ? `Pick who to rob. They hide 💰 gold and a 💣 bomb in 3 chests, then you pick one. Gold = <b>+${coins(STEAL)}</b>. Bomb = <b>you lose ${coins(BOMB)}</b> to them.` : kind === "zeus" ? `A giant neon lightning bolt is charging up… Pick who it strikes. They lose <b>${coins(ZEUS)}</b>.` : kind === "slime" ? `The witches are stirring their cauldron… Pick who gets green slime oozing over their screen for <b>${SLIME_S} seconds</b>.` : `Pick who to freeze. Their screen locks for <b>${FREEZE_S} seconds</b>.`}
       <br>😇 = they have an angel who might block you.</p>
     <div class="picklist" id="plist"></div><p class="err" id="perr"></p>
     <button class="btn block" id="pskip" style="margin-top:14px">Skip (take +1 coin instead)</button>`;
@@ -693,7 +693,7 @@ async function chooseVictim(v){
     await db.tx(G("players/" + v + "/score"), cur => { cur = cur || 0; lost = Math.min(ZEUS, cur); return cur - lost; });
     db.push(G("inbox/" + v), {type: "zeus", from: name, n: lost});
     ev({k: "zeus", a: name, b: vn, n: lost});
-    return resultScreen("⚡", "Struck down!", `<p class="sub">Zeus hit <b>${esc(vn)}</b> with a lightning bolt.${lost ? ` They lost <b>${coins(lost)}</b>.` : " They had no coins to lose!"}</p>`);
+    return resultScreen("⚡", "Struck down!", `<p class="sub">The Electric Bolt hit <b>${esc(vn)}</b>.${lost ? ` They lost <b>${coins(lost)}</b>.` : " They had no coins to lose!"}</p>`);
   }
   if (kind === "freeze") {
     view = "result"; SFX.freeze();
@@ -823,7 +823,7 @@ function watchDuel(id, from, quiet){
   });
 }
 
-/* ---------- NUKE 'EM, EXTINCTION EVENT and ZEUS ---------- */
+/* ---------- NUKE 'EM, EXTINCTION EVENT and ELECTRIC BOLT ---------- */
 function loadNuke(){
   if (window.BPNUKE) return Promise.resolve();
   if (loadNuke.p) return loadNuke.p;
@@ -916,7 +916,7 @@ async function runZaps(){
 function miniGameChoice(){
   view = "mgchoice";
   app.innerHTML = topHTML() + `<div class="big">🎮</div><h1 class="p">Mini game!</h1><p class="sub">You only get <b>one</b> mini game per game, so choose well. Win = <b>+${coins(MG_WIN)}</b>${dbl ? " (doubled!)" : ""}.</p>
-    <button class="btn cyan block" data-g="stars">🦄 Star Catcher</button><button class="btn cyan block" data-g="hussain">🍛 Feed Mr. Hussain</button>`;
+    <button class="btn cyan block" data-g="stars">🦄 Star Catcher</button><button class="btn cyan block" data-g="hussain">🍛 Feed Baba</button>`;
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => playMG(b.dataset.g));
 }
 function loadMG(){
@@ -932,7 +932,7 @@ async function playMG(key){
   window.BPMG.open(key, async won => {
     inMG = false;
     let pts = 0; const was = dbl && won;
-    if (won) { pts = MG_WIN * (dbl ? 2 : 1); dbl = false; await addMine(pts); ev({k: "mgwin", a: P().name, n: pts, g: key === "stars" ? "Star Catcher" : "Feed Mr. Hussain"}); }
+    if (won) { pts = MG_WIN * (dbl ? 2 : 1); dbl = false; await addMine(pts); ev({k: "mgwin", a: P().name, n: pts, g: key === "stars" ? "Star Catcher" : "Feed Baba"}); }
     resultScreen(won ? "🏆" : "💫", won ? `+${coins(pts)}!` : "So close!", won ? (was ? `<p class="sub">✖️2 Double applied!</p>` : "") : `<p class="sub">No coins this time.</p>`);
     while (pendingFreeze.length) freezeMe(pendingFreeze.shift().from);
   });
