@@ -73,7 +73,7 @@ function toggleMusic(){ musicOn = !musicOn; save("bp-music", musicOn ? "1" : "0"
 function showSetup(){
   ph = "setup"; stopTimer();
   app.innerHTML = `<section class="h-setup">
-    <h1 class="logo">HANA'S<br>GAME<small>☪️ Family quiz ☪️</small></h1>
+    <h1 class="logo">HANA ISLAMIC<br>V2<small>☪️ Family quiz ☪️</small></h1>
     <p class="h-sub">Everyone plays on their own phone or tablet. Answer right to earn coins and spin your wheel: steals, freezes, angels, demons… and the occasional giant doughnut. Most coins when the timer ends wins.</p>
     <div class="h-boxes">
       <div class="h-box"><h3>Who is playing?</h3><div class="seg">${CLASS_LIST.map(c => `<button data-cls="${esc(c)}" aria-pressed="${c === cls}">${esc(c.replace(/^hana\//, ""))}</button>`).join("")}</div>
@@ -140,7 +140,7 @@ async function openLobby(){
   const tparam = topics.length < ALL_TOPICS.length ? "&t=" + ALL_TOPICS.map((t, i) => topics.includes(t) ? i : -1).filter(i => i >= 0).join("-") : "";
   const url = new URL("blue-play.html?c=" + code + "&y=" + YTOK + tparam + (NET.LOCAL ? "&local=1" : ""), location.href).href;
   app.innerHTML = `<section class="h-lobby">
-    <h2 class="logo" style="font-size:clamp(2.2rem,5vw,3.6rem)">HANA'S GAME <span style="font-size:.4em; color:var(--gold); text-shadow:none">${esc(cls.replace(/^hana\//, ""))} · ${mins} min${topics.length < ALL_TOPICS.length ? " · " + (topics.length === 1 ? esc(topics[0]) : topics.length + " topics") : ""}</span></h2>
+    <h2 class="logo" style="font-size:clamp(2.2rem,5vw,3.6rem)">HANA ISLAMIC V2 <span style="font-size:.4em; color:var(--gold); text-shadow:none">${esc(cls.replace(/^hana\//, ""))} · ${mins} min${topics.length < ALL_TOPICS.length ? " · " + (topics.length === 1 ? esc(topics[0]) : topics.length + " topics") : ""}</span></h2>
     <div class="h-lobby-top"><div id="qr">Loading QR…</div>
       <div class="join-info"><p>Scan the QR code, or go to</p><p class="join-url">${esc(url.replace(/^https?:\/\//, ""))}</p><p style="margin-top:14px">and enter the code</p><p class="join-code">${code}</p></div></div>
     ${topicNote ? `<p class="hint" style="color:var(--gold)">${esc(topicNote)}</p>` : ""}<p class="hint" id="jcount"></p><div class="chips" id="chips"></div><p class="hint" id="missing" style="max-width:1000px; margin:10px auto"></p>
@@ -172,7 +172,7 @@ function renderLobby(){
 function startGame(){
   ph = "play"; left = mins * 60; SFX.horn(); playMusic();
   app.innerHTML = `<section class="h-game">
-    <div class="h-lbwrap"><div class="h-lbhead"><h2 class="logo">HANA'S GAME</h2><span class="hint">${esc(cls.replace(/^hana\//, ""))} · <span id="pcount"></span></span></div><div id="lb"></div></div>
+    <div class="h-lbwrap"><div class="h-lbhead"><h2 class="logo">HANA ISLAMIC V2</h2><span class="hint">${esc(cls.replace(/^hana\//, ""))} · <span id="pcount"></span></span></div><div id="lb"></div></div>
     <div class="h-side">
       <div class="h-timer"><div class="t" id="tmr">${fmt(left)}</div>
         <div class="h-ctrl" style="margin-top:10px"><button class="btn" id="bpause">⏸ Pause</button><button class="btn danger" id="bend">⏹ End game</button><button class="btn" id="bmus">${musicOn ? "🎵 Music on" : "🔇 Music off"}</button></div></div>

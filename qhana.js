@@ -1,5 +1,5 @@
 // Hana's family game question bank. [topic, question, options, correct index]
-window.QBANK = {meta: {"year": "hana", "title": "Hana Islamic V2", "tag": "FAMILY GAME", "logoHTML": "HANA'S<br>GAME", "sub": "Islamic questions and fun for the whole family."},
+window.QBANK = {meta: {"year": "hana", "title": "Hana Islamic V2", "tag": "FAMILY GAME", "logoHTML": "HANA ISLAMIC<br>V2", "sub": "Islamic questions and fun for the whole family."},
 Q: [
 ["The Last 20 Surahs", "In Surah Al-Fil, what big animal did the army bring?", ["🐪 Camel", "🐘 Elephant", "🐎 Horse"], 1],
 ["The Last 20 Surahs", "What did Allah send to stop the army with the elephant?", ["🐦 Birds", "🐟 Fish", "🐝 Bees"], 0],
