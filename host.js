@@ -410,4 +410,38 @@ window.addEventListener("resize", () => { if (ph === "play" || ph === "pause") r
 window.__bph = () => ({code, ph, left, players, feed});
 window.__bpEnd = endGame;
 showSetup();
+
+/* ---------- "Play too": the host device can also play, in an overlay on the board ---------- */
+(function(){
+  let btn = null, ov = null, frame = null, frameCode = null;
+  const open = () => { if (!ov) return; ov.style.display = "block"; if (bg) bg.muted = true; };
+  const close = () => { if (ov) ov.style.display = "none"; if (bg) bg.muted = false; };
+  function build(){
+    btn = document.createElement("button");
+    btn.textContent = "🎮 Play too";
+    btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:900;font:900 1.05rem Nunito,system-ui,sans-serif;padding:12px 20px;border:0;border-radius:99px;background:#FFD23F;color:#0A2A66;box-shadow:0 4px 0 rgba(0,0,0,.35);cursor:pointer";
+    btn.onclick = open;
+    document.body.appendChild(btn);
+    ov = document.createElement("div");
+    ov.style.cssText = "display:none;position:fixed;inset:0;z-index:1000;background:#061433";
+    ov.innerHTML = '<button id="pt-back" style="position:absolute;left:10px;top:10px;z-index:2;font:900 .95rem Nunito,system-ui,sans-serif;padding:8px 14px;border:0;border-radius:99px;background:#FFD23F;color:#0A2A66;box-shadow:0 3px 0 rgba(0,0,0,.35);cursor:pointer">📺 Back to the board</button>';
+    frame = document.createElement("iframe");
+    frame.style.cssText = "position:absolute;left:0;right:0;bottom:0;top:52px;width:100%;height:calc(100% - 52px);border:0";
+    frame.allow = "autoplay";
+    ov.appendChild(frame);
+    document.body.appendChild(ov);
+    ov.querySelector("#pt-back").onclick = close;
+  }
+  function tear(){
+    if (btn) { btn.remove(); btn = null; }
+    if (ov) { ov.remove(); ov = null; frame = null; frameCode = null; }
+    if (bg) bg.muted = false;
+  }
+  setInterval(() => {
+    if (code) {
+      if (!btn) build();
+      if (frame && frameCode !== code) { frameCode = code; frame.src = "blue-play.html?c=" + code + "&y=" + YEAR + (NET.LOCAL ? "&local=1" : ""); }
+    } else if (btn) tear();
+  }, 700);
+})();
 })();
