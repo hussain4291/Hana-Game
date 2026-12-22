@@ -147,7 +147,7 @@ const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "
 
 function renderCode(){
   view = "code";
-  app.innerHTML = `<h1 class="p">Hana's Game</h1><p class="sub">Type the code on the board</p>
+  app.innerHTML = `<h1 class="p">Hana Islamic V2</h1><p class="sub">Type the code on the board</p>
     <input class="codebox" id="code" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="•••••" value="${esc(params.get("c") || "")}">
     <p class="err">${esc(msg)}</p><button class="btn primary block" id="go">Join</button>`;
   const go = () => tryCode($("#code").value.trim());

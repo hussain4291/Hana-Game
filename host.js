@@ -84,7 +84,6 @@ function showSetup(){
         <p class="hint" id="tcount" style="margin:10px 0 0"></p></div>` : ""}
     </div>
     <button class="btn primary" id="open" style="font-size:1.4rem; padding:16px 34px">Open the lobby</button>
-    <div style="margin-top:12px"><button class="btn" id="lockpin" style="font-size:.95rem; padding:8px 16px">🔒 Sign out of this laptop</button></div>
     <div class="h-rules"><b style="color:var(--gold)">How it works</b><ul>
       <li>Every right answer = <b>+1 ${COIN}</b> and a spin of your own wheel. Coins never go below 0.</li>
       <li>${COIN} +1/+2/+3 · ✖️ <b>Double</b> your next spin · 🎯 <b>50/50</b> on your next question · 🧰 <b>Treasure</b> chest · 🎮 <b>Mini game</b> (one go per game, win = +4)</li>
@@ -111,7 +110,6 @@ function showSetup(){
   if ($("#tall")) { $("#tall").onclick = () => { topics = ALL_TOPICS.slice(); SFX.click(); tdesc(); }; $("#tnone").onclick = () => { topics = []; SFX.click(); tdesc(); }; }
   tdesc();
   $("#open").onclick = () => { if (!topics.length) return; ac(); playMusic(); openLobby(); };
-  $("#lockpin").onclick = () => { NET.logout().catch(() => {}).then(() => location.reload()); };
 }
 
 /* ---------- lobby ---------- */

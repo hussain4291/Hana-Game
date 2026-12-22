@@ -1,4 +1,4 @@
-/* Hana's Game: race a bot on one device. Same wheel, cutscenes and sounds as the family game. */
+/* Hana Islamic V2: race a bot on one device. Same wheel, cutscenes and sounds as the family game. */
 (function(){
 "use strict";
 const $ = s => document.querySelector(s), app = $("#app");

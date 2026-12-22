@@ -39,7 +39,7 @@
 
   function firebaseBackend(){
     const host = document.body && document.body.classList.contains("host");
-    return Promise.all([app(), import(SDK + "firebase-database.js"), host ? fbUser().then(u => u && u.uid) : fbStudent()]).then(([a, D, uid]) => {
+    return Promise.all([app(), import(SDK + "firebase-database.js"), host ? fbUser().then(u => (u && u.uid) || fbStudent()) : fbStudent()]).then(([a, D, uid]) => {
       window.NET.uid = uid;
       const db = D.getDatabase(a);
       const r = p => D.ref(db, p);
