@@ -3,43 +3,33 @@
    test version that only works between tabs of one browser (no internet needed). */
 (function(){
   const CFG = {
-    apiKey: "AIzaSyAzXf4ID8uy3qN7Tio4WTz3pHnudcQ8d3A",
-    authDomain: "psych-game-1.firebaseapp.com",
-    databaseURL: "https://psych-game-1-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "psych-game-1",
-    storageBucket: "psych-game-1.firebasestorage.app",
-    messagingSenderId: "283514807627",
-    appId: "1:283514807627:web:206e8fd0cfbb73e380b4ce"
+    apiKey: "AIzaSyAiQzRK6JXQRXPUZP23nazEaQYo8PK2L-k",
+    authDomain: "hana-islamic-v2.firebaseapp.com",
+    databaseURL: "https://hana-islamic-v2-default-rtdb.firebaseio.com",
+    projectId: "hana-islamic-v2",
+    storageBucket: "hana-islamic-v2.firebasestorage.app",
+    messagingSenderId: "346262578714",
+    appId: "1:346262578714:web:dea1bc53916e43cb00d3a3"
   };
   const SDK = "https://www.gstatic.com/firebasejs/13.0.0/";
   const LOCAL = /[?&]local=1/.test(location.search);
   let ready = null;
 
-  let appP = null, authP = null;
+  let appP = null;
   const app = () => appP || (appP = import(SDK + "firebase-app.js").then(A => A.initializeApp(CFG)));
-  /* Sign-in: the teacher uses email + password; students get an invisible anonymous ID. */
-  function fbAuth(){
-    return authP || (authP = Promise.all([app(), import(SDK + "firebase-auth.js")]).then(async ([a, U]) => {
-      const auth = U.getAuth(a); await auth.authStateReady();
-      return {U, auth};
-    }));
+  /* No sign-in at all: each device just gets a random ID that it remembers. */
+  const fbUser = () => Promise.resolve(null);
+  const fbLogin = () => Promise.reject({code: "no-login"});
+  const fbLogout = () => Promise.resolve();
+  function deviceUid(){
+    try { let u = localStorage.getItem("hana-device-id"); if (!u) { u = "d" + Math.random().toString(36).slice(2, 12); localStorage.setItem("hana-device-id", u); } return u; }
+    catch (e) { return "d" + Math.random().toString(36).slice(2, 12); }
   }
-  const userOf = u => u ? {uid: u.uid, email: u.email || "", anon: !!u.isAnonymous} : null;
-  const fbUser = () => fbAuth().then(({auth}) => userOf(auth.currentUser));
-  const fbLogin = (email, pw, remember) => fbAuth().then(async ({U, auth}) => {
-    await U.setPersistence(auth, remember ? U.browserLocalPersistence : U.browserSessionPersistence);
-    return userOf((await U.signInWithEmailAndPassword(auth, email, pw)).user);
-  });
-  const fbLogout = () => fbAuth().then(({U, auth}) => U.signOut(auth));
-  async function fbStudent(){   // make sure this device has an ID before touching the database
-    const {U, auth} = await fbAuth();
-    if (!auth.currentUser) await U.signInAnonymously(auth);
-    return auth.currentUser.uid;
-  }
+  const fbStudent = () => Promise.resolve(deviceUid());
 
   function firebaseBackend(){
     const host = document.body && document.body.classList.contains("host");
-    return Promise.all([app(), import(SDK + "firebase-database.js"), host ? fbUser().then(u => (u && u.uid) || fbStudent()) : fbStudent()]).then(([a, D, uid]) => {
+    return Promise.all([app(), import(SDK + "firebase-database.js"), fbStudent()]).then(([a, D, uid]) => {
       window.NET.uid = uid;
       const db = D.getDatabase(a);
       const r = p => D.ref(db, p);
